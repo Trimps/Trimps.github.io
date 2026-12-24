@@ -11788,10 +11788,6 @@ function startFight() {
 			if (challengeActive('Life')) {
 				game.global.soldierHealthMax *= game.challenges.Life.getHealthMult();
 			}
-
-			if (challengeActive('Revenge')) {
-				game.global.soldierHealthMax *= game.challenges.Revenge.getMult();
-			}
 		}
 
 		if (game.global.universe === 2) {
@@ -11812,6 +11808,10 @@ function startFight() {
 
 			if (challengeActive('Wither')) {
 				game.global.soldierHealthMax *= game.challenges.Wither.getTrimpHealthMult();
+			}
+
+			if (challengeActive('Revenge')) {
+				game.global.soldierHealthMax *= game.challenges.Revenge.getMult();
 			}
 
 			if (challengeActive('Insanity') && game.challenges.Insanity.insanity > 0) {
@@ -11935,10 +11935,6 @@ function startFight() {
 				if (challengeActive('Life')) {
 					healthTemp *= game.challenges.Life.getHealthMult();
 				}
-
-				if (challengeActive('Revenge')) {
-					healthTemp *= game.challenges.Revenge.getMult();
-				}
 			}
 
 			if (game.global.universe === 2) {
@@ -11956,11 +11952,15 @@ function startFight() {
 				if (challengeActive('Duel') && game.challenges.Duel.trimpStacks < 20) {
 					healthTemp *= game.challenges.Duel.healthMult;
 				}
-
+				
 				if (challengeActive('Wither')) {
 					healthTemp *= game.challenges.Wither.getTrimpHealthMult();
 				}
 
+				if (challengeActive('Revenge')) {
+					healthTemp *= game.challenges.Revenge.getMult();
+				}
+				
 				if (challengeActive('Insanity')) {
 					healthTemp *= game.challenges.Insanity.getHealthMult();
 				}
